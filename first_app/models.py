@@ -13,8 +13,8 @@ class Product(models.Model):
         return self.title
     
 class Review(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE,  related_name='reviews')
-    reviewer = models.CharField(User, on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE,related_name='reviews')
+    reviewer = models.ForeignKey(User, on_delete=models.CASCADE)
     rating = models.IntegerField()
     comment = models.TextField()
     created = models.DateField(auto_now_add=True)
